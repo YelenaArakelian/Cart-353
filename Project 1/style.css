@@ -198,3 +198,11 @@ body {
   mix-blend-mode: screen;
   transition: background 2s ease;
 }
+
+/* Candle table */
+#table {
+  left: 55%;
+  top: 76%;
+  width: 23%;
+  height: 15%;
+}

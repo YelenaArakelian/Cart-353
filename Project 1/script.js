@@ -60,7 +60,81 @@ objects.forEach((object) => {
   });
 });
 
-// Progressive lighting
+// ~Title Screen~
+const titleScreen = document.getElementById("titleScreen");
+const nameInput = document.getElementById("nameInput");
+const startButton = document.getElementById("startButton");
+const startupSound = new Audio("assets/audio/homeScreen.mp4");
+
+startupSound.volume = 0; // starts silent, then fades in
+
+let playerName = "friend";
+let titleMusicStarted = false;
+let fadeInTimer;
+
+// start the home screen music softly (only once)
+function startTitleMusic() {
+  if (titleMusicStarted) {
+    return;
+  }
+  titleMusicStarted = true;
+  startupSound.play();
+
+  // slowly turn the volume up to 0.4
+  fadeInTimer = setInterval(function () {
+    if (startupSound.volume < 0.4) {
+      startupSound.volume = startupSound.volume + 0.02;
+    } else {
+      clearInterval(fadeInTimer);
+    }
+  }, 100);
+}
+
+// slowly turn the volume down, then stop
+function fadeOutTitleMusic() {
+  clearInterval(fadeInTimer); // stop fading in if it still was
+
+  const fadeOutTimer = setInterval(function () {
+    if (startupSound.volume > 0.02) {
+      startupSound.volume = startupSound.volume - 0.02;
+    } else {
+      startupSound.pause();
+      clearInterval(fadeOutTimer);
+    }
+  }, 100);
+}
+
+function startGame() {
+  // save the name they typed
+  if (nameInput.value.trim() !== "") {
+    playerName = nameInput.value.trim();
+  }
+
+  fadeOutTitleMusic();
+  titleScreen.classList.add("hidden");
+
+  // after the fade (2 seconds), greet the player
+  setTimeout(function () {
+    memoryTitle.textContent = "Welcome";
+    typeMessage("Okay " + playerName + "... let's begin this experiment.");
+    memory.classList.add("visible");
+  }, 2000);
+}
+
+// music starts the first time they click or type on the title screen
+titleScreen.addEventListener("click", startTitleMusic);
+nameInput.addEventListener("keydown", startTitleMusic);
+
+// start the game when they click Begin
+startButton.addEventListener("click", startGame);
+// Enter key also works to start the game
+nameInput.addEventListener("keydown", function (event) {
+  if (event.key === "Enter") {
+    startGame();
+  }
+});
+
+// ~Progressive lighting~
 function updateLighting() {
   const warmth = discovered.size * 0.045;
 

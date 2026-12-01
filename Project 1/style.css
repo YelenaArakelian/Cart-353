@@ -16,6 +16,65 @@ body {
   overflow: hidden;
 }
 
+/* Title screen */
+#titleScreen {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  background: rgba(8, 11, 23, 0.92);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #e7dece;
+  font-family: "Pixelta", monospace;
+  transition: opacity 2s ease;
+}
+
+#titleScreen h1 {
+  color: #e8bd83;
+  font-size: 64px;
+  letter-spacing: 6px;
+  margin: 0 0 30px;
+}
+
+#titleScreen p {
+  font-size: 24px;
+  margin: 0 0 12px;
+}
+
+#nameInput {
+  font-family: "Pixelta", monospace;
+  font-size: 24px;
+  padding: 8px 14px;
+  background: #101327;
+  color: #e7dece;
+  border: 2px solid #a58b65;
+  text-align: center;
+  outline: none;
+}
+
+#startButton {
+  margin-top: 20px;
+  font-family: "Pixelta", monospace;
+  font-size: 22px;
+  padding: 8px 24px;
+  background: none;
+  color: #e8bd83;
+  border: 2px solid #a58b65;
+  cursor: pointer;
+}
+
+#startButton:hover {
+  background: #a58b6533;
+}
+
+/* when the game starts, fade the title screen away */
+#titleScreen.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
 /* Bedroom background */
 #bedroom {
   position: relative;

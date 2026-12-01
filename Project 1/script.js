@@ -45,17 +45,38 @@ const memories = {
 objects.forEach((object) => {
   object.addEventListener("click", () => {
     const selectedMemory = memories[object.id];
+    memory.classList.remove("final");
+    let text = selectedMemory.text;
+
+    // different memories if music is playing
+    if (object.id === "laptop" && musicPlaying) {
+      text = "You'd put a song on and stay up way too late on the computer.";
+    }
+    if (object.id === "window" && musicPlaying) {
+      text = "Even the dove outside seems to be listening.";
+    }
 
     memoryTitle.textContent = selectedMemory.title;
-    typeMessage(selectedMemory.text);
+    typeMessage(text);
 
-    memory.classList.add("visible"); // Show the memory
+    memory.classList.add("visible");
     makeParticles(object);
+
+    // clicking the record player plays/pauses the music
+    if (object.id === "recordPlayer") {
+      toggleMusic();
+    }
 
     if (!discovered.has(object.id)) {
       discovered.add(object.id);
       object.classList.add("discovered");
       updateLighting();
+      updateMusicClearness();
+
+      // all 6 found? start the ending
+      if (discovered.size === 6) {
+        startEnding();
+      }
     }
   });
 });
@@ -288,6 +309,198 @@ function makeParticles(object) {
   }
 }
 
+// ~MP3 Player~
+// change the names to whatever you want shown
+const playlist = [
+  { file: "assets/audio/song1.mp3", name: "Bullet Train - Stephen" },
+  { file: "assets/audio/song2.mp3", name: "Viva La Vida - Coldplay" },
+  { file: "assets/audio/song3.mp3", name: "Bad Romance - Lady Gaga" },
+  { file: "assets/audio/song4.mp3", name: "Animals - Martin Garrix" },
+  { file: "assets/audio/song5.mp3", name: "Memories -  David Guetta" },
+  { file: "assets/audio/song6.mp3", name: "Thrift Shop -  Macklemore" },
+  { file: "assets/audio/song7.mp3", name: "Get lucky - Daft Punk" },
+  {
+    file: "assets/audio/song8.mp3",
+    name: "Boulevard of Broken Dreams - Green Day",
+  },
+  { file: "assets/audio/song9.mp3", name: "First of the Day - Skrillex" },
+];
+
+// start on a random song
+let currentSong = Math.floor(Math.random() * playlist.length);
+let shuffleOn = true;
+
+const music = new Audio(playlist[currentSong].file);
+music.volume = 0.6;
+
+const mp3Player = document.getElementById("mp3Player");
+const songName = document.getElementById("songName");
+const playButton = document.getElementById("playButton");
+const nextButton = document.getElementById("nextButton");
+const prevButton = document.getElementById("prevButton");
+const shuffleButton = document.getElementById("shuffleButton");
+const volumeSlider = document.getElementById("volumeSlider");
+
+let audioContext;
+let filter;
+let analyser;
+let soundData;
+let musicPlaying = false;
+
+// how clear the music is for each number of memories found
+// small number = muffled, big number = clear
+const clearnessSteps = [400, 800, 1500, 3000, 6000, 12000, 20000];
+
+// set up the sound effects (only happens once)
+function setUpMusic() {
+  if (audioContext) {
+    return; // already set up
+  }
+
+  audioContext = new AudioContext();
+  const source = audioContext.createMediaElementSource(music);
+
+  // the "muffle" effect
+  filter = audioContext.createBiquadFilter();
+  filter.type = "lowpass";
+  filter.frequency.value = clearnessSteps[0];
+
+  // lets us check how loud the music is
+  analyser = audioContext.createAnalyser();
+  analyser.fftSize = 64;
+  soundData = new Uint8Array(analyser.frequencyBinCount);
+
+  // connect: song -> muffle -> loudness checker -> speakers
+  source.connect(filter);
+  filter.connect(analyser);
+  analyser.connect(audioContext.destination);
+}
+
+function playSong() {
+  music.play();
+  musicPlaying = true;
+  playButton.textContent = "||";
+  songName.textContent = "♪ " + playlist[currentSong].name;
+  mp3Player.classList.add("visible"); // show the mp3 player
+}
+
+function pauseSong() {
+  music.pause();
+  musicPlaying = false;
+  playButton.textContent = ">";
+}
+
+// record player click or the || button: play or pause
+function toggleMusic() {
+  setUpMusic();
+
+  if (musicPlaying) {
+    pauseSong();
+  } else {
+    playSong();
+  }
+
+  updateMusicClearness();
+}
+
+function nextSong() {
+  if (shuffleOn) {
+    // pick a random song that isn't the one playing now
+    let randomSong = currentSong;
+    while (randomSong === currentSong) {
+      randomSong = Math.floor(Math.random() * playlist.length);
+    }
+    currentSong = randomSong;
+  } else {
+    // go to the next song in order
+    currentSong = currentSong + 1;
+    if (currentSong >= playlist.length) {
+      currentSong = 0; // back to the first song
+    }
+  }
+
+  music.src = playlist[currentSong].file;
+  playSong();
+}
+
+function previousSong() {
+  currentSong = currentSong - 1;
+  if (currentSong < 0) {
+    currentSong = playlist.length - 1; // go to the last song
+  }
+  music.src = playlist[currentSong].file;
+  playSong();
+}
+
+// turn shuffle on or off
+function toggleShuffle() {
+  shuffleOn = !shuffleOn;
+
+  if (shuffleOn) {
+    shuffleButton.textContent = "shuffle: on";
+  } else {
+    shuffleButton.textContent = "shuffle: off";
+  }
+}
+
+// volume slider
+volumeSlider.addEventListener("input", function () {
+  music.volume = volumeSlider.value;
+});
+
+// when a song finishes, play the next one automatically
+music.addEventListener("ended", nextSong);
+
+// mp3 player buttons
+playButton.addEventListener("click", toggleMusic);
+nextButton.addEventListener("click", nextSong);
+prevButton.addEventListener("click", previousSong);
+shuffleButton.addEventListener("click", toggleShuffle);
+
+// make the music clearer based on how many memories were found
+function updateMusicClearness() {
+  if (!filter) {
+    return; // music hasn't started yet
+  }
+
+  const newClearness = clearnessSteps[discovered.size];
+  // glide to the new clearness smoothly instead of jumping
+  filter.frequency.setTargetAtTime(newClearness, audioContext.currentTime, 0.5);
+}
+
+// ~Ending~
+let gatherToCandle = false;
+let endingShown = false;
+
+function startEnding() {
+  if (endingShown) {
+    return;
+  }
+  endingShown = true;
+
+  // wait a few seconds, then make particles for all the objects
+  setTimeout(function () {
+    objects.forEach(function (object) {
+      makeParticles(object);
+    });
+
+    // pull them all into the candle
+    gatherToCandle = true;
+
+    // then show the final memory
+    setTimeout(function () {
+      memoryTitle.textContent = "Welcome Back";
+      typeMessage(
+        "Life felt so simple back then, didn't it, " +
+          playerName +
+          "? Nyan Cat on loop, Charlie biting fingers, Gangnam Style at every party, and getting Rickrolled by your own friends. Videos in 240p, \"first!\" in every comment section. You don't have to stay here, but it's nice to visit sometimes. The good moments are always here whenever you need a little comfort.",
+      );
+      memory.classList.add("final");
+      memory.classList.add("visible");
+    }, 3000);
+  }, 5000);
+}
+
 // ~Cursor trail particles~
 let mouseX = -1000; // start off screen so nothing reacts at first
 let mouseY = -1000;
@@ -323,6 +536,19 @@ window.addEventListener("mousemove", function (event) {
 function animate() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
 
+  // check how loud the music is right now (0 = silent, 1 = super loud)
+  if (analyser && musicPlaying) {
+    analyser.getByteFrequencyData(soundData);
+
+    let total = 0;
+    for (let i = 0; i < soundData.length; i++) {
+      total = total + soundData[i];
+    }
+    beat = total / soundData.length / 255;
+  } else {
+    beat = 0;
+  }
+
   for (let i = 0; i < particles.length; i++) {
     const particle = particles[i];
 
@@ -335,6 +561,15 @@ function animate() {
       Math.sin(particle.wiggle) * (0.4 + beat * 2);
     particle.y = particle.y + particle.speedY;
     particle.speedY = particle.speedY * 0.99; // floating
+
+    // ending: particles drift into the candle for summary effect
+    if (gatherToCandle) {
+      const table = document.getElementById("table");
+      const candleX = table.offsetLeft + table.offsetWidth * 0.43;
+      const candleY = table.offsetTop + table.offsetHeight * 0.2;
+      particle.x = particle.x + (candleX - particle.x) * 0.03;
+      particle.y = particle.y + (candleY - particle.y) * 0.03;
+    }
 
     // fade it out
     particle.opacity = particle.opacity - particle.fadeSpeed;
@@ -354,6 +589,47 @@ function animate() {
   // reset so it doesn't affect anything else
   ctx.globalAlpha = 1;
   ctx.shadowBlur = 0;
+
+  // the dove glows with the music for a wholesome effect
+  if (beat > 0) {
+    const doveX = canvas.width * 0.69;
+    const doveY = canvas.height * 0.58;
+    const glowSize = 40 + beat * 120;
+
+    const gradient = ctx.createRadialGradient(
+      doveX,
+      doveY,
+      0,
+      doveX,
+      doveY,
+      glowSize,
+    );
+    gradient.addColorStop(0, "rgba(207, 224, 255, " + beat * 0.6 + ")");
+    gradient.addColorStop(1, "rgba(207, 224, 255, 0)");
+
+    ctx.fillStyle = gradient;
+    ctx.beginPath();
+    ctx.arc(doveX, doveY, glowSize, 0, Math.PI * 2);
+    ctx.fill();
+
+    // on loud moments, the dove lets out a little note particle for wholesome effect
+    if (beat > 0.3 && Math.random() < 0.03) {
+      particles.push({
+        x: doveX,
+        y: doveY,
+        speedX: Math.random() * 1 - 0.5,
+        speedY: -1,
+        word: "♪",
+        size: 26,
+        opacity: 1,
+        wiggle: Math.random() * 6,
+        fadeSpeed: 0.008,
+        color: "#cfe0ff",
+        glow: "#8fb4ff",
+        windX: 0.3,
+      });
+    }
+  }
 
   // remove the particles that fully faded for cool performance
   particles = particles.filter(function (particle) {

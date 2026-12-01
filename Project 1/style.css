@@ -265,3 +265,83 @@ body {
   width: 23%;
   height: 15%;
 }
+
+/* MP3 player B) */
+#mp3Player {
+  position: absolute;
+  top: 3%;
+  right: 2%;
+  z-index: 15;
+  padding: 12px 18px;
+  background: rgba(10, 13, 30, 0.9);
+  border: 2px solid #a58b65;
+  color: #e7dece;
+  font-family: "Pixelta", monospace;
+  text-align: center;
+
+  /* hidden until music starts */
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+}
+
+#mp3Player.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+#songName {
+  margin: 0 0 8px;
+  font-size: 18px;
+  color: #e8bd83;
+}
+
+#mp3Buttons button {
+  font-family: "Pixelta", monospace;
+  font-size: 18px;
+  background: none;
+  color: #e7dece;
+  border: 1px solid #51483e;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+
+#mp3Buttons button:hover {
+  color: white;
+  border-color: #a58b65;
+}
+
+#volumeRow {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+}
+
+#volumeSlider {
+  flex: 1;
+  accent-color: #e8bd83;
+  cursor: pointer;
+}
+
+/* final message sits in the middle of the screen */
+#memory.final {
+  top: 50%;
+  bottom: auto;
+  width: 55%;
+  text-align: center;
+  transform: translate(-50%, -45%);
+}
+
+#memory.final.visible {
+  transform: translate(-50%, -50%);
+}
+
+#memory.final #memoryTitle {
+  border-bottom: none;
+}
+
+#memory.final #memoryText {
+  font-size: 26px;
+}

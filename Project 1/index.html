@@ -43,6 +43,28 @@
         <h2 id="memoryTitle"></h2>
         <p id="memoryText"></p>
       </div>
+
+      <!-- MP3 player B) -->
+      <div id="mp3Player">
+        <p id="songName"></p>
+        <div id="mp3Buttons">
+          <button id="prevButton"><<</button>
+          <button id="playButton">||</button>
+          <button id="nextButton">>></button>
+          <button id="shuffleButton">shuffle: on</button>
+        </div>
+        <div id="volumeRow">
+          <span>vol</span>
+          <input
+            id="volumeSlider"
+            type="range"
+            min="0"
+            max="1"
+            step="0.05"
+            value="0.6"
+          />
+        </div>
+      </div>
     </main>
 
     <script src="script.js"></script>

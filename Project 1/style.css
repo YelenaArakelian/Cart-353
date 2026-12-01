@@ -1,47 +1,200 @@
+* {
+  box-sizing: border-box;
+}
+
+@font-face {
+  font-family: "Pixelta";
+  src: url("assets/fonts/Pixelta.ttf") format("truetype");
+}
+
 body {
   margin: 0;
-  background: #bcb7a5;
+  background: #080b17;
   display: grid;
   place-items: center;
-  min-height: 100vh;
+  height: 100vh;
+  overflow: hidden;
 }
 
 /* Bedroom background */
 #bedroom {
   position: relative;
-  width: min(100vw, 177.78vh);
-  aspect-ratio: 16 / 9;
-
-  background-image: url("assets/background/Draft.jpg");
+  width: 100vw;
+  height: 100vh;
+  background-image: url("assets/backgrounds/bedroom.png");
   background-size: 100% 100%;
   background-position: center;
   background-repeat: no-repeat;
+  overflow: hidden;
+  image-rendering: pixelated;
 }
 
-#photo {
+/* Lighting layer */
+#lighting {
   position: absolute;
-  width: 9%;
-  left: 30%;
-  top: 52%;
-
-  cursor: pointer;
-  transition: 0.3s;
+  inset: 0;
+  pointer-events: none;
 }
 
-#photo:hover {
-  filter: drop-shadow(0 0 15px #ffdc95);
-  transform: scale(1.1);
+/* Particle canvas */
+#particles {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Interactive objects */
+.object {
+  position: absolute;
+  cursor: pointer;
+  z-index: 3;
+
+  /* Temporary outline for testing */
+  border: none;
+}
+
+/* Plush toy */
+#plush {
+  left: 7%;
+  top: 68%;
+  width: 7%;
+  height: 10%;
+}
+
+/* Photographs */
+#photos {
+  left: 14%;
+  top: 34%;
+  width: 8%;
+  height: 23%;
+}
+
+/* Laptop */
+#laptop {
+  left: 30%;
+  top: 51%;
+  width: 8%;
+  height: 11%;
+}
+
+/* Window */
+#window {
+  left: 55%;
+  top: 20%;
+  width: 23%;
+  height: 41%;
+}
+
+/* Record player */
+#recordPlayer {
+  left: 83%;
+  top: 50%;
+  width: 11%;
+  height: 14%;
 }
 
 /* Memory message */
+/* Memory dialogue box */
 #memory {
-  display: none;
   position: absolute;
-  left: 40%;
-  top: 70%;
+  left: 50%;
+  bottom: 4%;
+  top: auto;
+  transform: translateX(-50%) translateY(10px);
 
+  width: 75%;
+  max-width: 1000px;
+  min-height: 140px;
+  padding: 22px 30px;
+
+  background: rgba(10, 13, 30, 0.95);
+  border: 2px solid #a58b65;
+  box-shadow:
+    0 0 0 4px #101327,
+    0 0 20px rgba(255, 190, 100, 0.1);
+
+  color: #e7dece;
+  font-family: "Pixelta", monospace;
+  text-align: left;
+  z-index: 10;
+
+  display: block;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  transition: 0.4s ease;
+}
+
+#memory.visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+#memoryTitle {
+  color: #e8bd83;
+  font-size: 26px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin: 0 0 15px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #51483e;
+}
+
+#memoryText {
+  font-size: 22px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+#closeMemory {
+  position: absolute;
+  top: 12px;
+  right: 15px;
+  background: none;
+  border: none;
+  color: #e8bd83;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+#closeMemory:hover {
   color: white;
-  background: #242438dd;
-  padding: 12px;
-  border-radius: 8px;
+}
+
+#closeMemory {
+  position: absolute;
+  top: 5px;
+  right: 10px;
+  background: none;
+  border: none;
+  color: #f5dfbc;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+/* Glow around discovered objects */
+.object {
+  transition:
+    box-shadow 1.5s,
+    background 1.5s;
+}
+
+.object:hover {
+  background: radial-gradient(ellipse, #ffd28a22, transparent 70%);
+}
+
+.object.discovered {
+  background: radial-gradient(ellipse, #ffc07855, transparent 75%);
+}
+
+/* Progressive room lighting */
+#lighting {
+  background: rgba(255, 180, 90, 0);
+  mix-blend-mode: screen;
+  transition: background 2s ease;
 }

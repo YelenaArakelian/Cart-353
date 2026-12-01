@@ -6,14 +6,29 @@
     <title>Healing Memories</title>
     <link rel="stylesheet" href="style.css" />
   </head>
+
+  <!-- Body of the webpage -->
   <body>
     <main id="bedroom">
-      <img
-        id="photo"
-        src="assets/objects/draftobject.png"
-        alt="Old photograph"
-      />
-      <p id="memory">A memory from the past...</p>
+      <!-- Lighting layer -->
+      <div id="lighting"></div>
+
+      <!-- Particle system -->
+      <canvas id="particles"></canvas>
+
+      <!-- Interactive objects -->
+      <div id="plush" class="object"></div>
+      <div id="photos" class="object"></div>
+      <div id="laptop" class="object"></div>
+      <div id="window" class="object"></div>
+      <div id="recordPlayer" class="object"></div>
+
+      <!-- Memory message -->
+      <div id="memory">
+        <button id="closeMemory">×</button>
+        <h2 id="memoryTitle"></h2>
+        <p id="memoryText"></p>
+      </div>
     </main>
 
     <script src="script.js"></script>

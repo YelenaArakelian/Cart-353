@@ -46,6 +46,7 @@ objects.forEach((object) => {
   object.addEventListener("click", () => {
     const selectedMemory = memories[object.id];
     memory.classList.remove("final");
+    gatherToCandle = false; // particles stop gathering to candle when a memory is opened
     let text = selectedMemory.text;
 
     // different memories if music is playing
@@ -73,7 +74,7 @@ objects.forEach((object) => {
       updateLighting();
       updateMusicClearness();
 
-      // all 6 found? start the ending
+      // triggers the ending when all 6 objects are discovered
       if (discovered.size === 6) {
         startEnding();
       }
@@ -496,6 +497,10 @@ function startEnding() {
           "? Nyan Cat on loop, Charlie biting fingers, Gangnam Style at every party, and getting Rickrolled by your own friends. Videos in 240p, \"first!\" in every comment section. You don't have to stay here, but it's nice to visit sometimes. The good moments are always here whenever you need a little comfort.",
       );
       memory.classList.add("final");
+      // after 4 seconds, stop pulling particles into the candle
+      setTimeout(function () {
+        gatherToCandle = false;
+      }, 4000);
       memory.classList.add("visible");
     }, 3000);
   }, 5000);

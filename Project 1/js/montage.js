@@ -13,6 +13,25 @@ montageCanvas.height = screenH;
 let montageRunning = false;
 let montageStartTime = 0;
 let musicWasPlaying = false;
+const laptopSound = new Audio("assets/audio/laptop.mp3");
+laptopSound.volume = 0.5;
+laptopSound.playbackRate = 0.8;
+laptopSound.preservesPitch = false;
+let laptopFadeTimer;
+let laptopFading = false;
+
+function fadeOutLaptopSound() {
+  clearInterval(laptopFadeTimer); // don't run two fades at once
+
+  laptopFadeTimer = setInterval(function () {
+    if (laptopSound.volume > 0.03) {
+      laptopSound.volume = laptopSound.volume - 0.03;
+    } else {
+      laptopSound.pause();
+      clearInterval(laptopFadeTimer);
+    }
+  }, 50);
+}
 
 // the fast meme part: text references only (no copied images)
 const memeCards = [
@@ -624,6 +643,14 @@ function montageLoop() {
   const time = (performance.now() - montageStartTime) / 1000;
   drawMontageFrame(time);
 
+  // how many seconds of the sound are left
+  const soundLeft = laptopSound.duration - laptopSound.currentTime;
+  // fade out
+  if ((soundLeft < 2.5 || time >= montageLength - 2) && !laptopFading) {
+    laptopFading = true;
+    fadeOutLaptopSound();
+  }
+
   if (time >= montageLength) {
     closeMontage();
     return;
@@ -644,10 +671,11 @@ function openMontage() {
   }
 
   // boot-up sound
-  startupSound.currentTime = 0;
-  startupSound.volume = 0.4;
-  startupSound.play();
-
+  clearInterval(laptopFadeTimer); // stop any old fade
+  laptopFading = false;
+  laptopSound.volume = 0.5; // back to full volume
+  laptopSound.currentTime = 0;
+  laptopSound.play();
   buildTimeline();
   montageRunning = true;
   montageStartTime = performance.now();
@@ -661,7 +689,7 @@ function closeMontage() {
   }
   montageRunning = false;
   montageScreen.classList.remove("open");
-  startupSound.pause();
+  fadeOutLaptopSound();
 
   // bring the music back if it was on
   if (musicWasPlaying) {

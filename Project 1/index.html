@@ -6,6 +6,7 @@
     <title>Healing Memories</title>
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/montage.css" />
+    <link rel="stylesheet" href="css/gallery.css" />
   </head>
 
   <!-- Body of the webpage -->
@@ -51,6 +52,22 @@
         <button id="skipMontage">skip >></button>
       </div>
 
+      <!-- Photo gallery -->
+      <div id="gallery">
+        <div id="polaroid">
+          <img id="galleryPhoto" src="" alt="a memory" />
+          <p id="galleryCaption"></p>
+        </div>
+
+        <div id="galleryButtons">
+          <button id="prevPhoto"><<</button>
+          <span id="photoCount"></span>
+          <button id="nextPhoto">>></button>
+        </div>
+
+        <button id="closeGalleryButton">x</button>
+      </div>
+
       <!-- MP3 player B) -->
       <div id="mp3Player">
         <p id="songName"></p>
@@ -76,5 +93,6 @@
 
     <script src="/js/script.js"></script>
     <script src="/js/montage.js"></script>
+    <script src="js/gallery.js"></script>
   </body>
 </html>

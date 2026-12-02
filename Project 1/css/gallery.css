@@ -1,0 +1,77 @@
+/* Photo gallery */
+#gallery {
+  position: absolute;
+  inset: 0;
+  z-index: 16;
+  background: rgba(8, 11, 23, 0.85);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: "Pixelta", monospace;
+
+  /* hidden until the photos are clicked */
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+
+#gallery.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* the polaroid */
+#polaroid {
+  background: #f4efe6;
+  padding: 14px 14px 10px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+  transition:
+    transform 0.4s ease,
+    opacity 0.25s ease;
+}
+
+#galleryPhoto {
+  display: block;
+  max-width: 50vw;
+  max-height: 58vh;
+}
+
+#galleryCaption {
+  margin: 10px 0 0;
+  text-align: center;
+  font-size: 22px;
+  color: #3a3550;
+}
+
+/* << 1 / 17 >> */
+#galleryButtons {
+  margin-top: 24px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  color: #e7dece;
+  font-size: 18px;
+}
+
+#galleryButtons button,
+#closeGalleryButton {
+  font-family: "Pixelta", monospace;
+  font-size: 18px;
+  background: none;
+  color: #e8bd83;
+  border: 1px solid #a58b65;
+  padding: 4px 12px;
+  cursor: pointer;
+}
+
+#galleryButtons button:hover,
+#closeGalleryButton:hover {
+  background: #a58b6533;
+}
+
+#closeGalleryButton {
+  position: absolute;
+  top: 24px;
+  right: 30px;
+}

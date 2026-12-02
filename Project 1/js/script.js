@@ -46,6 +46,8 @@ objects.forEach((object) => {
   object.addEventListener("click", () => {
     if (object.id === "laptop") {
       openMontage(); // the laptop memory shows after the montage
+    } else if (object.id === "photos") {
+      openGallery(); // the photos memory shows after the gallery
     } else {
       showMemory(object);
     }

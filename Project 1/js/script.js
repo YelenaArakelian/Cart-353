@@ -717,3 +717,35 @@ function animate() {
 }
 
 animate();
+
+// ~End card~
+const endCard = document.getElementById("endCard");
+const stayButton = document.getElementById("stayButton");
+const restartButton = document.getElementById("restartButton");
+
+let endCardShown = false;
+
+// when the final message gets closed, show the end card (only once)
+memory.addEventListener("click", function () {
+  const finalMessageClosed =
+    memory.classList.contains("final") && !memory.classList.contains("visible");
+
+  if (finalMessageClosed && !endCardShown) {
+    endCardShown = true;
+
+    // wait a second so it doesn't pop up instantly
+    setTimeout(function () {
+      endCard.classList.add("visible");
+    }, 1000);
+  }
+});
+
+// "stay a while": close the box and keep exploring
+stayButton.addEventListener("click", function () {
+  endCard.classList.remove("visible");
+});
+
+// "start over": restart the whole game
+restartButton.addEventListener("click", function () {
+  location.reload();
+});

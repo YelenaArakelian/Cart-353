@@ -343,3 +343,58 @@ body {
 #memory.final #memoryText {
   font-size: 26px;
 }
+
+/* End card */
+#endCard {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 17;
+  padding: 26px 36px;
+  background: rgba(10, 13, 30, 0.95);
+  border: 2px solid #a58b65;
+  box-shadow:
+    0 0 0 4px #101327,
+    0 0 30px rgba(255, 190, 100, 0.15);
+  color: #e7dece;
+  font-family: "Pixelta", monospace;
+  text-align: center;
+
+  /* hidden until the final message is closed */
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1s ease;
+}
+
+#endCard.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+#endCard p {
+  margin: 0 0 20px;
+  font-size: 24px;
+  color: #e8bd83;
+}
+
+#endButtons {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+}
+
+#endButtons button {
+  font-family: "Pixelta", monospace;
+  font-size: 18px;
+  background: none;
+  color: #e7dece;
+  border: 1px solid #a58b65;
+  padding: 6px 16px;
+  cursor: pointer;
+}
+
+#endButtons button:hover {
+  background: #a58b6533;
+  color: white;
+}

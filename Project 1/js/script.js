@@ -341,6 +341,7 @@ const playlist = [
   { file: "assets/audio/song9.mp3", name: "First of the Day - Skrillex" },
   { file: "assets/audio/song10.mp3", name: "Otis McMusic - Otis McMusic" },
   { file: "assets/audio/song11.mp3", name: "Beach Walk - Whitewoods" },
+  { file: "assets/audio/song12.mp3", name: "We're Finally Landing - HOME" },
 ];
 
 // start on a random song

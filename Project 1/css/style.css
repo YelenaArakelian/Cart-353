@@ -109,8 +109,6 @@ body {
   position: absolute;
   cursor: pointer;
   z-index: 3;
-
-  /* Temporary outline for testing */
   border: none;
 }
 

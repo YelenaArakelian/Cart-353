@@ -155,7 +155,7 @@ function updateDust() {
 
     // enough dust gathered? reveal the memory (same as clicking the object)
     if (gathered >= dustNeeded) {
-      revealCooldown = 120; // wait 2 seconds before it can happen again
+      revealCooldown = 120; // 2 seconds before it can be revealed again
       gatheringObject.click();
     }
   }

@@ -616,6 +616,11 @@ function animate() {
     beat = 0;
   }
 
+  // glowing dust that gathers around objects
+  if (typeof updateDust === "function") {
+    updateDust();
+  }
+
   for (let i = 0; i < particles.length; i++) {
     const particle = particles[i];
 

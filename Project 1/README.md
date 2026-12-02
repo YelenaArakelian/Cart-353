@@ -8,6 +8,10 @@ An interactive, hand-drawn and enhanced bedroom about nostalgia and how reconnec
 
 ---
 
+![The Homescreen](assets/screenshots/HomeScreenSS.png)
+![The bedroom at night with glowing dust](assets/screenshots/GamePlaySS.png)
+![The bedroom all light up](assets/screenshots/Ending.png)
+
 ## How to play
 
 1. Type your name on the title screen and press **Begin**.

@@ -5,10 +5,13 @@
 // and makes a glowing halo. once enough dust has gathered, the memory opens.
 
 let dust = [];
-const dustAmount = 120; // how many dust particles in the room
-const dustNeeded = 32; // how many need to gather to reveal a memory
+const dustAmount = 150; // how many dust particles in the room
+const dustNeeded = 26; // how many need to gather to reveal a memory
 const pullDistance = 450; // how far away dust can feel the pull of an object
 let revealCooldown = 0;
+const lingerTime = 240; // the mouse has to stay near an object at least this many frames (240 = about 4 seconds)
+let lingerFrames = 0;
+let lastObject = null;
 
 // create all the dust at random spots
 function makeDust() {
@@ -39,7 +42,7 @@ function somethingIsOpen() {
 
 // which object is the mouse close to? (null = none)
 function objectNearMouse() {
-  const extra = 60; // counts as "close" even 60px outside the object
+  const extra = 70; // this is how far away the mouse can be from the object and still count as "near"
 
   for (let i = 0; i < objects.length; i++) {
     const object = objects[i];
@@ -72,6 +75,14 @@ function updateDust() {
   ) {
     gatheringObject = nearObject;
   }
+
+  // count how long the mouse has stayed near the same object
+  if (gatheringObject && gatheringObject === lastObject) {
+    lingerFrames = lingerFrames + 1;
+  } else {
+    lingerFrames = 0;
+  }
+  lastObject = gatheringObject;
 
   // the middle of the object and the size of the halo around it
   let centerX = 0;
@@ -112,10 +123,12 @@ function updateDust() {
         speck.x = speck.x + (targetX - speck.x) * 0.006;
         speck.y = speck.y + (targetY - speck.y) * 0.006;
 
-        // count the ones that made it all the way to their spot in the halo
-        const leftX = targetX - speck.x;
-        const leftY = targetY - speck.y;
-        if (Math.sqrt(leftX * leftX + leftY * leftY) < haloSize * 0.35 + 15) {
+        // count the ones that are now inside the halo ring
+        // (1 = exactly on the ring, smaller = inside, bigger = outside)
+        const ringX = (speck.x - centerX) / haloSize;
+        const ringY = (speck.y - centerY) / (haloSize * 0.6);
+        const ringDistance = Math.sqrt(ringX * ringX + ringY * ringY);
+        if (ringDistance > 0.5 && ringDistance < 1.5) {
           gathered = gathered + 1;
         }
       }
@@ -137,7 +150,11 @@ function updateDust() {
 
   if (gatheringObject) {
     // soft glowing halo: gets stronger the more dust has gathered
-    const strength = Math.min(gathered / dustNeeded, 1);
+    const strength = Math.min(
+      gathered / dustNeeded,
+      lingerFrames / lingerTime,
+      1,
+    );
     const halo = ctx.createRadialGradient(
       centerX,
       centerY,
@@ -153,8 +170,8 @@ function updateDust() {
     ctx.arc(centerX, centerY, haloSize * 1.6, 0, Math.PI * 2);
     ctx.fill();
 
-    // enough dust gathered? reveal the memory (same as clicking the object)
-    if (gathered >= dustNeeded) {
+    // enough dust gathered AND lingered long enough = open the memory
+    if (gathered >= dustNeeded && lingerFrames >= lingerTime) {
       revealCooldown = 120; // 2 seconds before it can be revealed again
       gatheringObject.click();
     }

@@ -77,6 +77,9 @@ function showMemory(object) {
   if (object.id === "recordPlayer") {
     toggleMusic();
   }
+  if (object.id === "window") {
+    doveCoo();
+  }
 
   if (!discovered.has(object.id)) {
     discovered.add(object.id);
@@ -519,6 +522,54 @@ function startEnding() {
 let mouseX = -1000; // start off screen so nothing reacts at first
 let mouseY = -1000;
 let mouseSpeed = 0;
+
+// ~Mourning dove~
+const doveSound = new Audio("assets/audio/dove.mp3");
+doveSound.volume = 1;
+
+// the dove coos and lets out a few soft notes
+function doveCoo() {
+  doveSound.currentTime = 0;
+  doveSound.play();
+
+  // where the dove is on screen
+  const doveX = canvas.width * 0.69;
+  const doveY = canvas.height * 0.58;
+
+  // 6 little notes floating up from the dove
+  for (let i = 0; i < 6; i++) {
+    particles.push({
+      x: doveX,
+      y: doveY,
+      speedX: Math.random() * 1 - 0.5,
+      speedY: -(Math.random() * 0.8 + 0.4),
+      word: "♪",
+      size: 22,
+      opacity: 1,
+      wiggle: Math.random() * 6,
+      fadeSpeed: 0.008,
+      color: "#cfe0ff",
+      glow: "#8fb4ff",
+      windX: 0.3,
+    });
+  }
+}
+
+function randomDoveCoo() {
+  const gameStarted = titleScreen.classList.contains("hidden");
+  const laptopOpen = typeof montageRunning !== "undefined" && montageRunning;
+
+  // only coo if the game started and the laptop montage isn't playing for no overlapping sounds
+  if (gameStarted && !laptopOpen) {
+    doveCoo();
+  }
+
+  const nextCoo = Math.random() * 20000 + 25000;
+  setTimeout(randomDoveCoo, nextCoo);
+}
+
+// first random coo 30 seconds after the page loads
+setTimeout(randomDoveCoo, 30000);
 
 window.addEventListener("mousemove", function (event) {
   // how far the mouse moved since last time

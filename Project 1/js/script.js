@@ -44,43 +44,52 @@ const memories = {
 // Object interactions
 objects.forEach((object) => {
   object.addEventListener("click", () => {
-    const selectedMemory = memories[object.id];
-    memory.classList.remove("final");
-    gatherToCandle = false; // particles stop gathering to candle when a memory is opened
-    let text = selectedMemory.text;
-
-    // different memories if music is playing
-    if (object.id === "laptop" && musicPlaying) {
-      text = "You'd put a song on and stay up way too late on the computer.";
-    }
-    if (object.id === "window" && musicPlaying) {
-      text = "Even the dove outside seems to be listening.";
-    }
-
-    memoryTitle.textContent = selectedMemory.title;
-    typeMessage(text);
-
-    memory.classList.add("visible");
-    makeParticles(object);
-
-    // clicking the record player plays/pauses the music
-    if (object.id === "recordPlayer") {
-      toggleMusic();
-    }
-
-    if (!discovered.has(object.id)) {
-      discovered.add(object.id);
-      object.classList.add("discovered");
-      updateLighting();
-      updateMusicClearness();
-
-      // triggers the ending when all 6 objects are discovered
-      if (discovered.size === 6) {
-        startEnding();
-      }
+    if (object.id === "laptop") {
+      openMontage(); // the laptop memory shows after the montage
+    } else {
+      showMemory(object);
     }
   });
 });
+
+// show an object's memory, particles, and count it as discovered
+function showMemory(object) {
+  const selectedMemory = memories[object.id];
+  memory.classList.remove("final");
+  gatherToCandle = false;
+  let text = selectedMemory.text;
+
+  // different memories if music is playing
+  if (object.id === "laptop" && musicPlaying) {
+    text = "You'd put a song on and stay up way too late on the computer.";
+  }
+  if (object.id === "window" && musicPlaying) {
+    text = "Even the dove outside seems to be listening.";
+  }
+
+  memoryTitle.textContent = selectedMemory.title;
+  typeMessage(text);
+
+  memory.classList.add("visible");
+  makeParticles(object);
+
+  // clicking the record player plays/pauses the music
+  if (object.id === "recordPlayer") {
+    toggleMusic();
+  }
+
+  if (!discovered.has(object.id)) {
+    discovered.add(object.id);
+    object.classList.add("discovered");
+    updateLighting();
+    updateMusicClearness();
+
+    // triggers the ending when all 6 objects are discovered
+    if (discovered.size === 6) {
+      startEnding();
+    }
+  }
+}
 
 // ~Title Screen~
 const titleScreen = document.getElementById("titleScreen");

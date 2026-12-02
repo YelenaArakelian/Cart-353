@@ -4,7 +4,7 @@
 
 @font-face {
   font-family: "Pixelta";
-  src: url("assets/fonts/Pixelta.ttf") format("truetype");
+  src: url("../assets/fonts/Pixelta.ttf") format("truetype");
 }
 
 body {
@@ -80,7 +80,7 @@ body {
   position: relative;
   width: 100vw;
   height: 100vh;
-  background-image: url("assets/backgrounds/bedroom.png");
+  background-image: url("../assets/backgrounds/bedroom.png");
   background-size: 100% 100%;
   background-position: center;
   background-repeat: no-repeat;

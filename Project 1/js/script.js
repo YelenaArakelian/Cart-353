@@ -63,10 +63,11 @@ function showMemory(object) {
 
   // different memories if music is playing
   if (object.id === "laptop" && musicPlaying) {
-    text = "You'd put a song on and stay up way too late on the computer.";
+    text =
+      " Back then Vevo was the only way to watch music videos, and you had to wait for the ads to finish.";
   }
   if (object.id === "window" && musicPlaying) {
-    text = "Even the dove outside seems to be listening.";
+    text = "Even the dove seems to be listening.";
   }
 
   memoryTitle.textContent = selectedMemory.title;

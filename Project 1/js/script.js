@@ -21,8 +21,8 @@ const memories = {
   },
 
   laptop: {
-    title: "Creativity",
-    text: "Remember creating things simply because you enjoyed it?",
+    title: "Golden Age of the Internet",
+    text: "The days of endless memes, viral videos, and late-night chats with friends.",
   },
 
   window: {
@@ -37,7 +37,7 @@ const memories = {
 
   table: {
     title: "Late Night Talks",
-    text: "Tea going cold while you talked about everything and nothing.",
+    text: "The table where you shared stories, laughter, and secrets with friends and families.",
   },
 };
 
@@ -339,6 +339,8 @@ const playlist = [
     name: "Boulevard of Broken Dreams - Green Day",
   },
   { file: "assets/audio/song9.mp3", name: "First of the Day - Skrillex" },
+  { file: "assets/audio/song10.mp3", name: "Otis McMusic - Otis McMusic" },
+  { file: "assets/audio/song11.mp3", name: "Beach Walk - Whitewoods" },
 ];
 
 // start on a random song
